@@ -62,8 +62,8 @@ footer {
   <div id="stock"></div>
 
   <button id="copyButton" onclick="copyStock()">
-    Copy Stock Number
-  </button>
+  View Live Inventory
+</button>
 
   <p id="status"></p>
 </main>
@@ -81,15 +81,10 @@ document.getElementById("stock").textContent =
 document.getElementById("copyButton").disabled =
   !stock;
 
-async function copyStock() {
-  try {
-    await navigator.clipboard.writeText(stock);
-    document.getElementById("status").textContent =
-      "Stock number copied. Return to WebSeries and run DR NFC Test.";
-  } catch (error) {
-    document.getElementById("status").textContent =
-      "Unable to copy. Please copy the stock number manually.";
-  }
+function copyStock() {
+  window.location.href =
+    "shortcuts://run-shortcut?name=DR%20NFC%20Scan&input=text&text="
+    + encodeURIComponent(stock);
 }
 </script>
 
